@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fe:Project fb:created="2026-06-05T14:45:52.756 JST" fb:idSeq="1" fb:version="1.0" id="37cdaf3b-78cf-4f62-b021-eb3803767019" name="ImportTenantUsers" version="1.0" xmlns:fb="http://www.infoteria.com/asteria/flowbuilder" xmlns:fe="http://www.infoteria.com/asteria/flowengine" xmlns:mp="http://www.infoteria.com/asteria/mapper">
+	<fb:Property name="CreatedVersion">2512.3203</fb:Property>
+	<fb:Property name="UpdateVersion">2512.3203</fb:Property>
+	<fb:Property name="Revision"/>
+	<fb:Property name="Author"/>
+	<fb:Property name="Copyright"/>
+	<fe:Property name="CacheType">true</fe:Property>
+	<fe:Property name="AllowInvoke"/>
+	<fe:Property name="LogSettings" unfold="true">
+		<fe:Property name="LogName"/>
+		<fe:Property name="LogLevel">default</fe:Property>
+		<fe:Property name="OutputDefault">true</fe:Property>
+	</fe:Property>
+	<fe:Flow id="Flow1" name="Flow1">
+		<fe:Property name="Timeout">180</fe:Property>
+		<fe:Property name="Exception"/>
+		<fe:Property name="AllowInvoke"/>
+		<fe:Property name="LogSettings" unfold="true">
+			<fe:Property name="LogName"/>
+			<fe:Property name="LogLevel">default</fe:Property>
+			<fe:Property name="OutputDefault">true</fe:Property>
+		</fe:Property>
+		<fe:Property name="CloseSession">true</fe:Property>
+		<fe:Property name="HttpExecute">false</fe:Property>
+		<fe:Component fb:x="84" fb:y="84" name="Start1" type="Start">
+			<fe:Property name="Exception"/>
+			<fe:Property name="BeginTransaction">false</fe:Property>
+			<fe:Property name="BeginCheckPoint">False</fe:Property>
+			<fe:Property name="CheckPointGroup" unfold="true">
+				<fe:Property name="Status"/>
+				<fe:Property name="RetryCount">SystemDefault</fe:Property>
+				<fe:Property name="RetryInterval">SystemDefault</fe:Property>
+				<fe:Property name="OtherServerRetry">true</fe:Property>
+			</fe:Property>
+			<fe:Property name="RequiredRole"/>
+			<fe:Property name="ArgumentSyncFlowVariables">true</fe:Property>
+			<fe:Property name="UseHighCapacityStreams">true</fe:Property>
+			<fe:Output>
+				<fe:Stream format="Binary"/>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="84" fb:y="288" name="EndResponse1" type="EndResponse">
+			<fe:Property name="CommitTransaction">true</fe:Property>
+			<fe:Property name="ReturnValue"/>
+			<fe:Property name="PackRecords">true</fe:Property>
+		</fe:Component>
+		<fe:Component fb:x="84" fb:y="220" name="HTTPPost1" type="HTTP(Put)">
+			<fe:Property name="Exception"/>
+			<fe:Property name="HTTPException"/>
+			<fe:Property name="UseConnection">true</fe:Property>
+			<fe:Property name="Connection">Bakuraku</fe:Property>
+			<fe:Property name="ConnectionInfo" unfold="true">
+				<fe:Property name="URL"/>
+				<fe:Property name="URLEncoding">utf-8</fe:Property>
+				<fe:Property name="Timeout">60</fe:Property>
+				<fe:Property name="BasicAuth" unfold="true">
+					<fe:Property name="Username"/>
+					<fe:Property name="Password"/>
+				</fe:Property>
+				<fe:Property name="UseUserClientCert">false</fe:Property>
+				<fe:Property name="ClientCertAlias"/>
+				<fe:Property name="UseProxy">false</fe:Property>
+			</fe:Property>
+			<fe:Property name="Path">id/users/bulk_import</fe:Property>
+			<fe:Property name="HTTPVersion">HTTP/1.1</fe:Property>
+			<fe:Property name="RetryCount">3</fe:Property>
+			<fe:Property name="RetryInterval">1</fe:Property>
+			<fe:Property name="FollowRedirects">true</fe:Property>
+			<fe:AdditionalProp name="RequestHeaders">
+				<fe:Row Default="lxb-v1-uMxGqkR01iJ7cwv3z9upTMpZR8FL3GLzfJ3eNSK" Name="x-Bakuraku-Api-Key" Type="String"/>
+				<fe:Row Default="application/json" Name="Content-Type" Type="String"/>
+				<fe:Row Default="https://api.bakuraku.layerx.jp/rest/v1/" Name="Host" Type="String"/>
+				<fe:Row Default="application/json" Name="Accept" Type="String"/>
+			</fe:AdditionalProp>
+			<fe:Output>
+				<fe:Stream format="JSON">
+					<fe:Property name="Indent">false</fe:Property>
+					<fe:Property name="IndentChar">space2</fe:Property>
+					<fe:FieldDef>
+						<fe:Field expanded="true" name="root" repeat="false" type="String">
+							<fe:Field expanded="true" name="errors" repeat="true" type="String">
+								<fe:Field name="message" repeat="false" type="String"/>
+								<fe:Field name="path" repeat="false" type="String"/>
+							</fe:Field>
+							<fe:Field expanded="true" name="results" repeat="true" type="String">
+								<fe:Field name="employeeCode" repeat="false" type="String"/>
+								<fe:Field name="tenantUserId" repeat="false" type="String"/>
+							</fe:Field>
+						</fe:Field>
+					</fe:FieldDef>
+				</fe:Stream>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="84" fb:y="152" name="Mapper1" type="Mapper2">
+			<fe:Property name="Exception"/>
+			<fe:Property name="LoopProcess">false</fe:Property>
+			<fe:Property name="PassStream">false</fe:Property>
+			<fe:Property name="CountZeroException">false</fe:Property>
+			<fe:Property name="MvMode">2</fe:Property>
+			<fe:Property name="Mappings">
+				<mp:Mappings>
+					<mp:Option layer="レイヤー1" name="inputHideFields"/>
+					<mp:Option layer="レイヤー1" name="outputHideFields"/>
+					<mp:Function fb:x="84" fb:y="50" name="Const1" type="CONST">
+						<fb:Description height="20" visible="true" width="31" x="84" y="86">
+							<fb:Property name="Font">Meiryo UI--12</fb:Property>
+							<fb:Property name="Text">false</fb:Property>
+						</fb:Description>
+						<mp:Property name="Data">false</mp:Property>
+						<mp:Property name="DataType">String</mp:Property>
+						<mp:Property name="EnableMetaCharacter">false</mp:Property>
+					</mp:Function>
+					<mp:Function fb:x="84" fb:y="152" name="Const2" type="CONST">
+						<fb:Description height="20" visible="true" width="149" x="84" y="188">
+							<fb:Property name="Font">Meiryo UI--12</fb:Property>
+							<fb:Property name="Text">ADMIN</fb:Property>
+						</fb:Description>
+						<mp:Property name="Data">ADMIN</mp:Property>
+						<mp:Property name="DataType">String</mp:Property>
+						<mp:Property name="EnableMetaCharacter">false</mp:Property>
+					</mp:Function>
+					<mp:Function fb:x="84" fb:y="220" name="Const3" type="CONST">
+						<fb:Description height="20" visible="true" width="149" x="84" y="254">
+							<fb:Property name="Font">Meiryo UI--12</fb:Property>
+							<fb:Property name="Text">ALL</fb:Property>
+						</fb:Description>
+						<mp:Property name="Data">ALL</mp:Property>
+						<mp:Property name="DataType">String</mp:Property>
+						<mp:Property name="EnableMetaCharacter">false</mp:Property>
+					</mp:Function>
+					<mp:Function fb:x="84" fb:y="424" name="Const4" type="CONST">
+						<fb:Description height="20" visible="true" width="149" x="84" y="458">
+							<fb:Property name="Font">Meiryo UI--12</fb:Property>
+							<fb:Property name="Text">SYSTEM_ADMIN</fb:Property>
+						</fb:Description>
+						<mp:Property name="Data">SYSTEM_ADMIN</mp:Property>
+						<mp:Property name="DataType">String</mp:Property>
+						<mp:Property name="EnableMetaCharacter">false</mp:Property>
+					</mp:Function>
+					<mp:Function fb:x="84" fb:y="322" name="Const5" type="CONST">
+						<fb:Description height="20" visible="true" width="31" x="84" y="356">
+							<fb:Property name="Font">Meiryo UI--12</fb:Property>
+							<fb:Property name="Text">true</fb:Property>
+						</fb:Description>
+						<mp:Property name="Data">true</mp:Property>
+						<mp:Property name="DataType">String</mp:Property>
+						<mp:Property name="EnableMetaCharacter">false</mp:Property>
+					</mp:Function>
+					<mp:Function fb:x="84" fb:y="492" name="Const6" type="CONST">
+						<fb:Description height="20" visible="true" width="73" x="84" y="526">
+							<fb:Property name="Font">Meiryo UI--12</fb:Property>
+							<fb:Property name="Text">ACTIVATED</fb:Property>
+						</fb:Description>
+						<mp:Property name="Data">ACTIVATED</mp:Property>
+						<mp:Property name="DataType">String</mp:Property>
+						<mp:Property name="EnableMetaCharacter">false</mp:Property>
+					</mp:Function>
+					<mp:Function fb:x="84" fb:y="560" name="Const7" type="CONST">
+						<fb:Description height="20" visible="true" width="141" x="84" y="594">
+							<fb:Property name="Font">Meiryo UI--12</fb:Property>
+							<fb:Property name="Text">no.hattori-test@scsk.jp</fb:Property>
+						</fb:Description>
+						<mp:Property name="Data">no.hattori-test@scsk.jp</mp:Property>
+						<mp:Property name="DataType">String</mp:Property>
+						<mp:Property name="EnableMetaCharacter">false</mp:Property>
+					</mp:Function>
+					<mp:Function fb:x="84" fb:y="628" name="Const8" type="CONST">
+						<fb:Description height="20" visible="true" width="141" x="84" y="662">
+							<fb:Property name="Font">Meiryo UI--12</fb:Property>
+							<fb:Property name="Text">ASTERIA</fb:Property>
+						</fb:Description>
+						<mp:Property name="Data">ASTERIA</mp:Property>
+						<mp:Property name="DataType">String</mp:Property>
+						<mp:Property name="EnableMetaCharacter">false</mp:Property>
+					</mp:Function>
+					<mp:Function fb:x="84" fb:y="696" name="Const9" type="CONST">
+						<fb:Description height="20" visible="true" width="141" x="84" y="730">
+							<fb:Property name="Font">Meiryo UI--12</fb:Property>
+							<fb:Property name="Text">ASTERIA</fb:Property>
+						</fb:Description>
+						<mp:Property name="Data">ASTERIA</mp:Property>
+						<mp:Property name="DataType">String</mp:Property>
+						<mp:Property name="EnableMetaCharacter">false</mp:Property>
+					</mp:Function>
+					<mp:Link name="Link1">
+						<mp:Input name="Const1"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/root/users/forceCreate"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link12">
+						<mp:Input name="Const4"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/root/users/role/roleId"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link28">
+						<mp:Input name="Const6"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/root/users/activationStatus"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link29">
+						<mp:Input name="Const7"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/root/users/email"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link30">
+						<mp:Input name="Const8"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/root/users/name"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link31">
+						<mp:Input name="Const9"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/root/users/employeeCode"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link19">
+						<mp:Input name="Const1"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/root/users/sendInvitation"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+				</mp:Mappings>
+			</fe:Property>
+			<fe:Output>
+				<fe:Stream format="JSON">
+					<fe:Property name="Indent">false</fe:Property>
+					<fe:Property name="IndentChar">space2</fe:Property>
+					<fe:FieldDef>
+						<fe:Field expanded="true" name="root" repeat="false" type="String">
+							<fe:Field expanded="true" name="users" repeat="true" type="String">
+								<fe:Field name="forceCreate" repeat="false" type="Boolean"/>
+								<fe:Field expanded="true" name="role" repeat="false" type="String">
+									<fe:Field name="roleInvoiceMatching" repeat="false" type="String"/>
+									<fe:Field name="enableInvoiceMatching" repeat="false" type="Boolean"/>
+									<fe:Field name="roleArmanagement" repeat="false" type="String"/>
+									<fe:Field name="enableArmanagement" repeat="false" type="Boolean"/>
+									<fe:Field name="roleKnowledge" repeat="false" type="String"/>
+									<fe:Field name="enableKnowledge" repeat="false" type="Boolean"/>
+									<fe:Field name="enableAttendanceManhour" repeat="false" type="Boolean"/>
+									<fe:Field name="roleAttendance" repeat="false" type="String"/>
+									<fe:Field name="enableAttendance" repeat="false" type="Boolean"/>
+									<fe:Field name="roleDocissueClientDestinationPermission" repeat="false" type="String"/>
+									<fe:Field name="roleDocIssue" repeat="false" type="String"/>
+									<fe:Field name="enableDocIssue" repeat="false" type="Boolean"/>
+									<fe:Field name="roleCard" repeat="false" type="String"/>
+									<fe:Field name="enableCard" repeat="false" type="Boolean"/>
+									<fe:Field name="boxEnableOcr" repeat="false" type="Boolean"/>
+									<fe:Field name="boxEnableLockDocument" repeat="false" type="Boolean"/>
+									<fe:Field name="boxEnableConfirmDocument" repeat="false" type="Boolean"/>
+									<fe:Field name="roleBoxViewingPermission" repeat="false" type="String"/>
+									<fe:Field name="roleBox" repeat="false" type="String"/>
+									<fe:Field name="enableBox" repeat="false" type="Boolean"/>
+									<fe:Field name="enableWorkflowApprover" repeat="false" type="Boolean"/>
+									<fe:Field name="roleWorkflow" repeat="false" type="String"/>
+									<fe:Field name="enableWorkflow" repeat="false" type="Boolean"/>
+									<fe:Field name="roleInvoice" repeat="false" type="String"/>
+									<fe:Field name="enableInvoice" repeat="false" type="Boolean"/>
+									<fe:Field name="roleId" repeat="false" type="String"/>
+								</fe:Field>
+								<fe:Field name="sendInvitation" repeat="false" type="Boolean"/>
+								<fe:Field name="activationStatus" repeat="false" type="String"/>
+								<fe:Field name="email" repeat="false" type="String"/>
+								<fe:Field name="name" repeat="false" type="String"/>
+								<fe:Field name="employeeCode" repeat="false" type="String"/>
+								<fe:Field name="tenantUserId" repeat="false" type="String"/>
+							</fe:Field>
+						</fe:Field>
+					</fe:FieldDef>
+				</fe:Stream>
+			</fe:Output>
+		</fe:Component>
+		<fe:Link name="Link2">
+			<fe:Input name="HTTPPost1"/>
+			<fe:Output name="EndResponse1"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+		<fe:Link name="Link3">
+			<fe:Input name="Mapper1"/>
+			<fe:Output name="HTTPPost1"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+		<fe:Link name="Link1">
+			<fe:Input name="Start1"/>
+			<fe:Output name="Mapper1"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+	</fe:Flow>
+</fe:Project>

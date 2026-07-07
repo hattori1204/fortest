@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fe:Project fb:created="2026-06-05T14:45:52.756 JST" fb:idSeq="1" fb:version="1.0" id="65711b91-75ff-41b7-8ca6-a378f76462a6" name="GetExportFileHistories" version="1.0" xmlns:fb="http://www.infoteria.com/asteria/flowbuilder" xmlns:fe="http://www.infoteria.com/asteria/flowengine" xmlns:mp="http://www.infoteria.com/asteria/mapper">
+	<fb:Property name="CreatedVersion">2512.3203</fb:Property>
+	<fb:Property name="UpdateVersion">2512.3203</fb:Property>
+	<fb:Property name="Revision"/>
+	<fb:Property name="Author"/>
+	<fb:Property name="Copyright"/>
+	<fe:Property name="CacheType">true</fe:Property>
+	<fe:Property name="AllowInvoke"/>
+	<fe:Property name="LogSettings" unfold="true">
+		<fe:Property name="LogName"/>
+		<fe:Property name="LogLevel">default</fe:Property>
+		<fe:Property name="OutputDefault">true</fe:Property>
+	</fe:Property>
+	<fe:Flow id="Flow1" name="Flow1">
+		<fe:Property name="Timeout">180</fe:Property>
+		<fe:Property name="Exception"/>
+		<fe:Property name="AllowInvoke"/>
+		<fe:Property name="LogSettings" unfold="true">
+			<fe:Property name="LogName"/>
+			<fe:Property name="LogLevel">default</fe:Property>
+			<fe:Property name="OutputDefault">true</fe:Property>
+		</fe:Property>
+		<fe:Property name="CloseSession">true</fe:Property>
+		<fe:Property name="HttpExecute">false</fe:Property>
+		<fe:Component fb:x="84" fb:y="50" name="Start1" type="Start">
+			<fe:Property name="Exception"/>
+			<fe:Property name="BeginTransaction">false</fe:Property>
+			<fe:Property name="BeginCheckPoint">False</fe:Property>
+			<fe:Property name="CheckPointGroup" unfold="true">
+				<fe:Property name="Status"/>
+				<fe:Property name="RetryCount">SystemDefault</fe:Property>
+				<fe:Property name="RetryInterval">SystemDefault</fe:Property>
+				<fe:Property name="OtherServerRetry">true</fe:Property>
+			</fe:Property>
+			<fe:Property name="RequiredRole"/>
+			<fe:Property name="ArgumentSyncFlowVariables">true</fe:Property>
+			<fe:Property name="UseHighCapacityStreams">true</fe:Property>
+			<fe:Output>
+				<fe:Stream format="Any"/>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="84" fb:y="118" name="HTTPGet1" type="HTTP(Get)">
+			<fe:Property name="Exception"/>
+			<fe:Property name="HTTPException"/>
+			<fe:Property name="UseConnection">true</fe:Property>
+			<fe:Property name="Connection">Bakuraku</fe:Property>
+			<fe:Property name="ConnectionInfo" unfold="true">
+				<fe:Property name="URL"/>
+				<fe:Property name="URLEncoding">utf-8</fe:Property>
+				<fe:Property name="Timeout">60</fe:Property>
+				<fe:Property name="BasicAuth" unfold="true">
+					<fe:Property name="Username"/>
+					<fe:Property name="Password"/>
+				</fe:Property>
+				<fe:Property name="UseUserClientCert">false</fe:Property>
+				<fe:Property name="ClientCertAlias"/>
+				<fe:Property name="UseProxy">false</fe:Property>
+			</fe:Property>
+			<fe:Property name="Path">accounting/journals/export_file_histories?outputType=EXPENSE_REQUEST_EXPENSE</fe:Property>
+			<fe:Property name="HTTPVersion">HTTP/1.1</fe:Property>
+			<fe:Property name="RetryCount">3</fe:Property>
+			<fe:Property name="RetryInterval">1</fe:Property>
+			<fe:Property name="FollowRedirects">true</fe:Property>
+			<fe:AdditionalProp name="RequestHeaders">
+				<fe:Row Default="application/json" Name="Accept" Type="String"/>
+				<fe:Row Default="lxb-v1-uMxGqkR01iJ7cwv3z9upTMpZR8FL3GLzfJ3eNSK" Name="x-Bakuraku-Api-Key" Type="String"/>
+				<fe:Row Default="api.bakuraku.layerx.jp" Name="Host" Type="String"/>
+			</fe:AdditionalProp>
+			<fe:Output>
+				<fe:Stream format="JSON">
+					<fe:Property name="Indent">false</fe:Property>
+					<fe:Property name="IndentChar">space2</fe:Property>
+					<fe:FieldDef>
+						<fe:Field expanded="true" name="root" repeat="false" type="String">
+							<fe:Field expanded="true" name="exportFileHistories" repeat="true" type="String">
+								<fe:Field name="id" repeat="false" type="String"/>
+								<fe:Field name="outputType" repeat="false" type="String"/>
+								<fe:Field expanded="true" name="user" repeat="false" type="String">
+									<fe:Field name="tenantUserId" repeat="false" type="String"/>
+									<fe:Field name="name" repeat="false" type="String"/>
+									<fe:Field name="email" repeat="false" type="String"/>
+									<fe:Field name="employeeCode" repeat="false" type="String"/>
+								</fe:Field>
+								<fe:Field name="periodicTaskSettingId" repeat="false" type="String"/>
+								<fe:Field name="registeredAt" repeat="false" type="String"/>
+							</fe:Field>
+						</fe:Field>
+					</fe:FieldDef>
+				</fe:Stream>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="84" fb:y="186" name="EndResponse1" type="EndResponse">
+			<fe:Property name="CommitTransaction">true</fe:Property>
+			<fe:Property name="ReturnValue"/>
+			<fe:Property name="PackRecords">true</fe:Property>
+		</fe:Component>
+		<fe:Link name="Link2">
+			<fe:Input name="HTTPGet1"/>
+			<fe:Output name="EndResponse1"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+		<fe:Link name="Link1">
+			<fe:Input name="Start1"/>
+			<fe:Output name="HTTPGet1"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+	</fe:Flow>
+</fe:Project>

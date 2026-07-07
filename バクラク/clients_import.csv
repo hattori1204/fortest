@@ -1,0 +1,2 @@
+code,name,official_name,shortcut1,shortcut2,tel,corporate_code,qualified_invoice_issuer_code,postal_code,prefecture,city,street,building,is_transfer_fee_by_client,free_text1,is_available,bank_code,bank_name,branch_code,branch_name,account_type_code,account_type,account_number,holder_name_kana
+C001,株式会社テスト,株式会社テストオフィシャル,テスト,テ,03-1234-5678,1234567890123,T1234567890123,100-0001,東京都,千代田区,千代田1-1,ビル名 5F,先方負担,,表示,,,,,,,,

@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fe:Project fb:created="2026-06-09T18:59:41.353 JST" fb:idSeq="1" fb:version="1.0" id="f10aafbb-05e4-49da-a1e6-9f98effaefed" name="Get" version="1.0" xmlns:fb="http://www.infoteria.com/asteria/flowbuilder" xmlns:fe="http://www.infoteria.com/asteria/flowengine" xmlns:mp="http://www.infoteria.com/asteria/mapper">
+	<fb:Property name="CreatedVersion">2512.3203</fb:Property>
+	<fb:Property name="UpdateVersion">2512.3203</fb:Property>
+	<fb:Property name="Revision"/>
+	<fb:Property name="Author"/>
+	<fb:Property name="Copyright"/>
+	<fe:Property name="CacheType">true</fe:Property>
+	<fe:Property name="AllowInvoke"/>
+	<fe:Property name="LogSettings" unfold="true">
+		<fe:Property name="LogName"/>
+		<fe:Property name="LogLevel">default</fe:Property>
+		<fe:Property name="OutputDefault">true</fe:Property>
+	</fe:Property>
+	<fe:Flow id="Flow1" name="Flow1">
+		<fe:Property name="Timeout">180</fe:Property>
+		<fe:Property name="Exception"/>
+		<fe:Property name="AllowInvoke"/>
+		<fe:Property name="LogSettings" unfold="true">
+			<fe:Property name="LogName"/>
+			<fe:Property name="LogLevel">default</fe:Property>
+			<fe:Property name="OutputDefault">true</fe:Property>
+		</fe:Property>
+		<fe:Property name="CloseSession">true</fe:Property>
+		<fe:Property name="HttpExecute">false</fe:Property>
+		<fe:Component fb:x="118" fb:y="50" name="Start1" type="Start">
+			<fe:Property name="Exception"/>
+			<fe:Property name="BeginTransaction">false</fe:Property>
+			<fe:Property name="BeginCheckPoint">False</fe:Property>
+			<fe:Property name="CheckPointGroup" unfold="true">
+				<fe:Property name="Status"/>
+				<fe:Property name="RetryCount">SystemDefault</fe:Property>
+				<fe:Property name="RetryInterval">SystemDefault</fe:Property>
+				<fe:Property name="OtherServerRetry">true</fe:Property>
+			</fe:Property>
+			<fe:Property name="RequiredRole"/>
+			<fe:Property name="ArgumentSyncFlowVariables">true</fe:Property>
+			<fe:Property name="UseHighCapacityStreams">true</fe:Property>
+			<fe:Output>
+				<fe:Stream format="Any"/>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="118" fb:y="186" name="SAPODataGet1" type="SCSK.OData.SAPODataGet">
+			<fe:Property name="Connection">OData</fe:Property>
+			<fe:Property name="ApiVersion">V4</fe:Property>
+			<fe:Property name="Path">api_bank/srvd_a2x/sap/api_bank/0001/</fe:Property>
+			<fe:Property name="EntitySet">Bank</fe:Property>
+			<fe:Property name="LoopProcess">false</fe:Property>
+			<fe:Property name="GetByLoop">100</fe:Property>
+			<fe:Property name="RetryCount">3</fe:Property>
+			<fe:Property name="RetryInterval">1</fe:Property>
+			<fe:Property name="CountZeroException">true</fe:Property>
+			<fe:Property name="Exception"/>
+			<fe:Property name="RecordNotFoundException"/>
+			<fe:AdditionalProp name="QueryParameters">
+				<fe:Row Default="BankCountry,StreetName" Name="$select"/>
+			</fe:AdditionalProp>
+			<fe:Output>
+				<fe:Stream format="JSON">
+					<fe:Property name="Indent">false</fe:Property>
+					<fe:Property name="IndentChar">space2</fe:Property>
+					<fe:FieldDef>
+						<fe:Field expanded="false" name="root" repeat="false" type="String">
+							<fe:Field expanded="false" name="value" repeat="true" type="String">
+								<fe:Field name="BankCountry" repeat="false" type="String"/>
+								<fe:Field name="BankInternalID" repeat="false" type="String"/>
+								<fe:Field name="BankName" repeat="false" type="String"/>
+								<fe:Field name="Region" repeat="false" type="String"/>
+								<fe:Field name="StreetName" repeat="false" type="String"/>
+								<fe:Field name="CityName" repeat="false" type="String"/>
+								<fe:Field name="SWIFTCode" repeat="false" type="String"/>
+								<fe:Field name="BankNetworkGrouping" repeat="false" type="String"/>
+								<fe:Field name="IsMarkedForDeletion" repeat="false" type="Boolean"/>
+								<fe:Field name="Bank" repeat="false" type="String"/>
+								<fe:Field name="Branch" repeat="false" type="String"/>
+								<fe:Field name="BankCategory" repeat="false" type="String"/>
+							</fe:Field>
+						</fe:Field>
+					</fe:FieldDef>
+				</fe:Stream>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="118" fb:y="254" name="Mapper1" type="Mapper2">
+			<fe:Property name="Exception"/>
+			<fe:Property name="LoopProcess">false</fe:Property>
+			<fe:Property name="PassStream">false</fe:Property>
+			<fe:Property name="CountZeroException">false</fe:Property>
+			<fe:Property name="MvMode">2</fe:Property>
+			<fe:Property name="Mappings">
+				<mp:Mappings>
+					<mp:Option layer="レイヤー1" name="inputHideFields"/>
+					<mp:Option layer="レイヤー1" name="outputHideFields"/>
+					<mp:Link name="Link1">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/BankCountry"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/BankCountry"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link2">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/BankInternalID"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/BankInternalID"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link3">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/BankName"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/BankName"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link4">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/Region"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/Region"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link5">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/StreetName"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/StreetName"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link6">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/CityName"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/CityName"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link7">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/SWIFTCode"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/SWIFTCode"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link8">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/BankNetworkGrouping"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/BankNetworkGrouping"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link9">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/IsMarkedForDeletion"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/IsMarkedForDeletion"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link10">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/Bank"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/Bank"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link11">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/Branch"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/Branch"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+					<mp:Link name="Link12">
+						<mp:Input fb:x="0" fb:y="0" table="SD/SD:SAPODataGet1/SD:F/root/value/BankCategory"/>
+						<mp:Output fb:x="0" fb:y="0" table="SD/SD:F/BankCategory"/>
+						<fb:Line type="Direct"/>
+					</mp:Link>
+				</mp:Mappings>
+			</fe:Property>
+			<fe:Output>
+				<fe:Stream format="CSV">
+					<fe:Property name="StartRow">1</fe:Property>
+					<fe:Property name="Separator">,</fe:Property>
+					<fe:Property name="QuotedBy">"</fe:Property>
+					<fe:Property name="QuoteTarget">all</fe:Property>
+					<fe:Property name="NullQuoting">quote</fe:Property>
+					<fe:Property name="EscapeMode">bs</fe:Property>
+					<fe:Property name="ReadTrim">true</fe:Property>
+					<fe:Property name="Encoding">utf-8</fe:Property>
+					<fe:Property name="LineFeed">(No conversion)</fe:Property>
+					<fe:Property name="OutputFieldName">False</fe:Property>
+					<fe:Property name="MemoryReductionMode">False</fe:Property>
+					<fe:FieldDef>
+						<fe:Field name="BankCountry" type="String"/>
+						<fe:Field name="BankInternalID" type="String"/>
+						<fe:Field name="BankName" type="String"/>
+						<fe:Field name="Region" type="String"/>
+						<fe:Field name="StreetName" type="String"/>
+						<fe:Field name="CityName" type="String"/>
+						<fe:Field name="SWIFTCode" type="String"/>
+						<fe:Field name="BankNetworkGrouping" type="String"/>
+						<fe:Field name="IsMarkedForDeletion" type="String"/>
+						<fe:Field name="Bank" type="String"/>
+						<fe:Field name="Branch" type="String"/>
+						<fe:Field name="BankCategory" type="String"/>
+					</fe:FieldDef>
+				</fe:Stream>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="118" fb:y="322" name="FilePut1" type="FileSystem(Put)">
+			<fe:Property name="Exception"/>
+			<fe:Property name="AlreadyExistException"/>
+			<fe:Property name="FilePath">output.csv</fe:Property>
+			<fe:Property name="FilePathDetail" unfold="true">
+				<fe:Property name="HomeDirectory">Relative</fe:Property>
+				<fe:Property name="AllowAbsolute">true</fe:Property>
+				<fe:Property name="AllowUpDir">true</fe:Property>
+			</fe:Property>
+			<fe:Property name="AppendMode">New</fe:Property>
+			<fe:Property name="AllowOverwrite">true</fe:Property>
+			<fe:Property name="FileDelete">false</fe:Property>
+		</fe:Component>
+		<fe:Component fb:x="118" fb:y="390" name="End1" type="End">
+			<fe:Property name="CommitTransaction">true</fe:Property>
+			<fe:Property name="ReturnValue"/>
+		</fe:Component>
+		<fe:Component fb:x="118" fb:y="118" name="Mapper2" type="Mapper2">
+			<fe:Property name="Exception"/>
+			<fe:Property name="LoopProcess">false</fe:Property>
+			<fe:Property name="PassStream">false</fe:Property>
+			<fe:Property name="CountZeroException">false</fe:Property>
+			<fe:Property name="MvMode">2</fe:Property>
+			<fe:Property name="Mappings">
+				<mp:Mappings>
+					<mp:Option layer="レイヤー1" name="inputHideFields"/>
+					<mp:Option layer="レイヤー1" name="outputHideFields"/>
+				</mp:Mappings>
+			</fe:Property>
+			<fe:Output>
+				<fe:Stream format="Text">
+					<fe:Property name="Encoding">utf-8</fe:Property>
+				</fe:Stream>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="50" fb:y="152" name="RDBGet1" type="RDB(Get)">
+			<fe:Property name="Exception"/>
+			<fe:Property name="ConnectException"/>
+			<fe:Property name="RecordNotFoundException"/>
+			<fe:Property name="Connection"/>
+			<fe:Property name="SQL"/>
+			<fe:Property name="RecordFilter">false</fe:Property>
+			<fe:Property name="StartRow">1</fe:Property>
+			<fe:Property name="GetCount">0</fe:Property>
+			<fe:Property name="QueryTimeout">0</fe:Property>
+			<fe:Property name="LoopProcess">false</fe:Property>
+			<fe:Property name="GetByLoop">1</fe:Property>
+			<fe:Property name="CountZeroException">true</fe:Property>
+			<fe:Property name="RDBGetDetail" unfold="true">
+				<fe:Property name="Transaction">false</fe:Property>
+				<fe:Property name="FetchSize">1000</fe:Property>
+				<fe:Property name="TransformSQLParameter">true</fe:Property>
+			</fe:Property>
+			<fe:Property designer="true" name="SQLBuilder"/>
+			<fe:Output>
+				<fe:Stream format="Record">
+					<fe:FieldDef/>
+				</fe:Stream>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="254" fb:y="186" name="SAPODataGet2" type="SCSK.OData.SAPODataGet">
+			<fe:Property name="Connection">OData</fe:Property>
+			<fe:Property name="ApiVersion">V4</fe:Property>
+			<fe:Property name="Path">api_bank/srvd_a2x/sap/api_bank/0001/</fe:Property>
+			<fe:Property name="EntitySet">Bank</fe:Property>
+			<fe:Property name="LoopProcess">false</fe:Property>
+			<fe:Property name="GetByLoop">100</fe:Property>
+			<fe:Property name="RetryCount">3</fe:Property>
+			<fe:Property name="RetryInterval">1</fe:Property>
+			<fe:Property name="CountZeroException">true</fe:Property>
+			<fe:Property name="Exception"/>
+			<fe:Property name="RecordNotFoundException"/>
+			<fe:Output>
+				<fe:Stream format="JSON">
+					<fe:Property name="Indent">false</fe:Property>
+					<fe:Property name="IndentChar">space2</fe:Property>
+					<fe:FieldDef>
+						<fe:Field expanded="false" name="root" repeat="false" type="String">
+							<fe:Field name="BankCountry" repeat="false" type="String"/>
+							<fe:Field name="BankInternalID" repeat="false" type="String"/>
+							<fe:Field name="BankName" repeat="false" type="String"/>
+							<fe:Field name="Region" repeat="false" type="String"/>
+							<fe:Field name="StreetName" repeat="false" type="String"/>
+							<fe:Field name="CityName" repeat="false" type="String"/>
+							<fe:Field name="SWIFTCode" repeat="false" type="String"/>
+							<fe:Field name="BankNetworkGrouping" repeat="false" type="String"/>
+							<fe:Field name="IsMarkedForDeletion" repeat="false" type="Boolean"/>
+							<fe:Field name="Bank" repeat="false" type="String"/>
+							<fe:Field name="Branch" repeat="false" type="String"/>
+							<fe:Field name="BankCategory" repeat="false" type="String"/>
+							<fe:Field name="SAP__Messages" repeat="false" type="String"/>
+						</fe:Field>
+					</fe:FieldDef>
+				</fe:Stream>
+			</fe:Output>
+		</fe:Component>
+		<fe:Component fb:x="186" fb:y="118" name="SAPODataPost1" type="SCSK.OData.SAPODataPost">
+			<fe:Property name="Connection">OData</fe:Property>
+			<fe:Property name="ApiVersion">V4</fe:Property>
+			<fe:Property name="Path">api_bank/srvd_a2x/sap/api_bank/0001/</fe:Property>
+			<fe:Property name="EntitySet">Bank</fe:Property>
+			<fe:Property name="HttpMethodV2">DELETE</fe:Property>
+			<fe:Property name="HttpMethodV4">PATCH</fe:Property>
+			<fe:Property name="RetryCount">3</fe:Property>
+			<fe:Property name="RetryInterval">1</fe:Property>
+			<fe:Property name="ETag"/>
+			<fe:Property name="Exception"/>
+			<fe:Input>
+				<fe:Stream format="JSON">
+					<fe:Property name="Indent">false</fe:Property>
+					<fe:Property name="IndentChar">space2</fe:Property>
+					<fe:FieldDef>
+						<fe:Field expanded="false" name="root" repeat="false" type="String">
+							<fe:Field name="BankCountry" repeat="false" type="String"/>
+							<fe:Field name="BankInternalID" repeat="false" type="String"/>
+							<fe:Field name="BankName" repeat="false" type="String"/>
+							<fe:Field name="Region" repeat="false" type="String"/>
+							<fe:Field name="StreetName" repeat="false" type="String"/>
+							<fe:Field name="CityName" repeat="false" type="String"/>
+							<fe:Field name="SWIFTCode" repeat="false" type="String"/>
+							<fe:Field name="BankNetworkGrouping" repeat="false" type="String"/>
+							<fe:Field name="IsMarkedForDeletion" repeat="false" type="Boolean"/>
+							<fe:Field name="Bank" repeat="false" type="String"/>
+							<fe:Field name="Branch" repeat="false" type="String"/>
+							<fe:Field name="BankCategory" repeat="false" type="String"/>
+							<fe:Field name="SAP__Messages" repeat="false" type="String"/>
+						</fe:Field>
+					</fe:FieldDef>
+				</fe:Stream>
+			</fe:Input>
+		</fe:Component>
+		<fe:Link name="Link2">
+			<fe:Input name="SAPODataGet1"/>
+			<fe:Output name="Mapper1"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+		<fe:Link name="Link3">
+			<fe:Input name="Mapper1"/>
+			<fe:Output name="FilePut1"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+		<fe:Link name="Link4">
+			<fe:Input name="FilePut1"/>
+			<fe:Output name="End1"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+		<fe:Link name="Link1">
+			<fe:Input name="Start1"/>
+			<fe:Output name="Mapper2"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+		<fe:Link name="Link5">
+			<fe:Input name="Mapper2"/>
+			<fe:Output name="SAPODataGet1"/>
+			<fb:Line type="Hooked"/>
+		</fe:Link>
+	</fe:Flow>
+</fe:Project>
